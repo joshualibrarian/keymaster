@@ -1,0 +1,48 @@
+digraph CryptoFlow {
+  graph [fontsize=10, labelloc=t, label="KeyMaster – Crypto Key Derivation Flow", rankdir=TB];
+  node  [shape=box, fontsize=10];
+  edge  [fontsize=9];
+
+  subgraph cluster_profile {
+    label="Per Profile p"; style=rounded; color="#aaccaa";
+    PIN [label="PIN_p (user input)", shape=parallelogram];
+    KDF [label="Argon2id"];
+    PK [label="ProfileKey_p"];
+
+    PIN -> KDF -> PK;
+  }
+
+  subgraph cluster_drs {
+    label="Device Hardware"; style=rounded; color="#aabbee";
+    DRS [label="DRS (Device Root Secret)\nun-extractable: secure element (Pro)\nor split secret anchored in the\nMCU hardware-secret key (base)"];
+  }
+
+  HKDF [label="HKDF"];
+  KEK [label="KEK_p"];
+
+  PK -> HKDF;
+  DRS -> HKDF;
+  HKDF -> KEK;
+
+  MVKwrap [label="MVK_p (wrapped)\n(in the profile root object)", style=dashed];
+  UnwrapMVK [label="Unwrap"];
+  MVK [label="MVK_p\n(RAM)"];
+
+  KEK -> UnwrapMVK;
+  MVKwrap -> UnwrapMVK -> MVK;
+
+  subgraph cluster_entry {
+    label="Per Entry j"; style=rounded; color="#ddbbbb";
+    DEK [label="DEK_j (random)"];
+    AEAD [label="AEAD\n(ChaCha20-Poly1305 or AES-GCM)"];
+    Payload [label="Ciphertext payload_j\n(on storage)", style=dashed];
+
+    DEK -> AEAD -> Payload;
+
+    Recipients [label="Anonymous recipient bag (no profile IDs):\nseal(DEK_j → pubkey_self)\nseal(DEK_j → pubkey_contact)\n+ random decoys; trial-decrypt to find yours", shape=note];
+  }
+
+  ProfKey [label="Profile keypair\n(X25519 priv, in profile root)", shape=box];
+  MVK -> ProfKey [label="profile root holds\nthe private key"];
+  ProfKey -> Recipients [label="trial-decrypt bag\n→ DEK_j (RAM)"];
+}

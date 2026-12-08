@@ -1,0 +1,60 @@
+digraph ThreatModel {
+  graph [rankdir=LR, fontsize=10, labelloc=t,
+         label="KeyMaster – Threat Model (authoritative text: docs/specs/security.md)"];
+  node  [shape=box, fontsize=9, style=filled, fillcolor=white];
+  edge  [fontsize=8];
+
+  subgraph cluster_adv {
+    label="Adversaries"; style=filled; color="#cfe2f3";
+    T1 [label="T1 – Casual thief\nphysical possession,\nno technical skills\n(in scope)"];
+    T2 [label="T2 – Skilled attacker\nphysical possession, software\ntools, public exploits\n(in scope)"];
+    T3 [label="T3 – Resourced attacker\ncustom hardware, JTAG,\nlogic analyzers, glitching\n(partially in scope)"];
+    T4 [label="T4 – Nation-state lab\nchip decapping, FIB,\nunlimited resources\n(OUT OF SCOPE)",
+        style="filled,dashed", fillcolor="#f4cccc"];
+  }
+
+  subgraph cluster_surface {
+    label="Attack surfaces"; style=filled; color="#fff2cc";
+    S1 [label="Physical\nstolen or lost device,\nshoulder surfing,\ncoerced unlock"];
+    S2 [label="Logical (host / USB)\nmalicious host, BadUSB,\nfirmware tampering,\nmemory dump"];
+    S3 [label="Side-channel\ntiming, power analysis,\nEM emanation,\nhaptic observability"];
+    S4 [label="Fault injection\nvoltage/clock glitching,\nJTAG/SWD, cold boot"];
+  }
+
+  subgraph cluster_mit {
+    label="Mitigations"; style=filled; color="#d9ead3";
+    M1 [label="Hard attempt cap → self-wipe\nun-extractable DRS\n(no offline attack)\nphysical-only PIN entry,\nrecessed keypad"];
+    M2 [label="Object-soup deniability:\nprofile count stored nowhere,\none device-wide salt,\nduress profile"];
+    M3 [label="Crypto on-device, host\nnever sees keys; secure boot,\nsigned firmware;\nminimal USB surface"];
+    M4 [label="Constant-time crypto,\nrandomized operation order,\nuniform + silenceable\nhaptic waveform"];
+    M5 [label="Supercap-backed tamper\nzeroization; glitch detection\n+ redundant checks;\ndebug disabled, fuses blown"];
+  }
+
+  subgraph cluster_assets {
+    label="Assets"; style=filled; color="#e6e6e6";
+    A1 [label="Device Root Secret,\nKEK / MVK / DEK"];
+    A2 [label="PIN"];
+    A3 [label="Vault ciphertext and\nthe existence of\nhidden profiles"];
+    A4 [label="Device integrity\n(firmware, boot chain)"];
+  }
+
+  T1 -> S1;
+  T2 -> S1;
+  T2 -> S2;
+  T3 -> S3;
+  T3 -> S4;
+  T4 -> A1 [label="invasive silicon attack\n(explicitly not defended)",
+            style=dashed, color="#a61c00", fontcolor="#a61c00"];
+
+  S1 -> M1;
+  S1 -> M2;
+  S2 -> M3;
+  S3 -> M4;
+  S4 -> M5;
+
+  M1 -> A1; M1 -> A2;
+  M2 -> A3;
+  M3 -> A1; M3 -> A4;
+  M4 -> A1; M4 -> A2;
+  M5 -> A1; M5 -> A4;
+}
