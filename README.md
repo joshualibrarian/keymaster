@@ -89,7 +89,7 @@ Unlocking takes your PIN, entered only on the device's own keypad, combined with
 
 The single biggest cause of lost credentials is "I meant to back up, but I never got around to it." KeyMaster addresses this at the point of sale: **the default purchase is a pair, not a single device**, at a meaningful discount over buying one, so every new user starts with a backup in hand.
 
-The two units sync whenever they can reach each other: plugged together, through a home computer running the helper, or standalone on your network through a USB-C Ethernet adapter (even inside a safe, over a single PoE cable). A backup syncs while still **locked**, moving only encrypted data, and catches up whenever it's next connected. The primary lives with you; the backup lives in a safe, a relative's house, or wherever fits your threat model.
+The primary lives with you. The backup typically stays at home, always on: plugged into a home computer running the helper, or standalone on your network through a USB-C Ethernet adapter (even inside a safe, over a single PoE cable). The two sync whenever they can reach each other: plugged together, over your home network, or from anywhere over the internet if you choose to make the backup reachable. A backup syncs while still **locked**, moving only encrypted data, and catches up whenever it's next connected. Extra units, at a relative's house or in an office safe, work the same way.
 
 Single units remain available, to replace a lost device or add a third backup, but new buyers are steered toward the pair. **KeyMasters are fungible paired devices, not single precious objects:** if one is lost or damaged, you buy a replacement, sync from the surviving twin, and you're whole again.
 

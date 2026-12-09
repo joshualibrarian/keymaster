@@ -74,15 +74,17 @@ Entries hold the familiar fields (title, username, password, URL, notes, tags, T
 
 ## Sync
 
-A backup replicates whenever it is **powered and reachable**, and catches up the next time it connects. There is no radio, so "reachable" always means physically connected:
+A backup replicates whenever it is **powered and reachable**, and catches up the next time it connects. The expected setup is a backup that stays at home, always on, while the primary travels with its owner. There is no radio, so each unit reaches a network by wire:
 
 1. **Direct, KeyMaster to KeyMaster,** over USB-C. No network needed.
-2. **Through a computer** running the helper, which relays the sync protocol, and only that, between the device's point-to-point USB link and the local network. It is not a general internet gateway.
-3. **Standalone on the LAN** through a USB-C Ethernet adapter, with wall power on the other port: a network node with no computer involved. A single Power-over-Ethernet cable into a safe makes a natural backup dock.
+2. **Through a computer** running the helper, which relays the sync protocol, and only that, between the device's point-to-point USB link and the network. It is not a general internet gateway.
+3. **Standalone on the network** through a USB-C Ethernet adapter, with wall power on the other port: a network node with no computer involved. A single Power-over-Ethernet cable into a safe makes a natural backup dock.
+
+Units need not share a network. An owner can choose to make a backup **reachable from the internet** (for example, through a forwarded port on a home router), so the primary keeps it current from anywhere it is connected. How a backup is made reachable, and how units find each other, is the partner's to design.
 
 The protocol must be:
 
-- **Mutually authenticated and encrypted,** between units that have paired with each other.
+- **Mutually authenticated and encrypted,** between units that have paired with each other. An internet-reachable backup answers nothing else.
 - **Ciphertext only.** A locked unit cannot read what it stores, so it replicates the store without interpreting it.
 - **Incremental,** transferring only what changed.
 - **Honest about conflicts.** Concurrent edits to the same entry on two units are reconciled on an unlocked unit and shown to the owner rather than silently dropped; deletions propagate.

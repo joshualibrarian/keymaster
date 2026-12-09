@@ -10,11 +10,11 @@ This document has two parts: a short tour of everyday use, then a handful of sce
 
 ### Setting Up a Pair
 
-KeyMaster is designed to be used as a pair: a primary you carry and a backup that stays somewhere safe. You set up both together.
+KeyMaster is designed to be used as a pair: a primary you carry and a backup that stays at home. You set up both together.
 
 1. Plug in the primary and choose a PIN or pattern for your first profile. The device generates its keys and initializes the vault.
 2. Plug the two KeyMasters into each other with a USB-C cable and choose to pair the backup. Both displays show a short confirmation code; check that they match and confirm on each keypad. No camera, app, or account is involved.
-3. Put the backup somewhere safe: a home safe, a trusted relative's house, a safe-deposit box.
+3. Leave the backup plugged in at home, into a computer or straight into your network, so it's always there to sync with (see [Keeping the backup current](#backup-and-recovery)).
 
 The backup isn't an afterthought; it's half of the system, and it's what lets KeyMaster defend itself aggressively (see [Backup and Recovery](#backup-and-recovery)).
 
@@ -62,13 +62,12 @@ A few tips: use every profile now and then so its timestamps stay plausible; giv
 
 KeyMaster wipes itself rather than let anyone keep guessing. Too many wrong PINs, or a physical break-in, and it destroys its device secret. (The tamper sensors are tuned to ignore ordinary drops and knocks.) There's no backdoor. That's safe only because your data lives in more than one place.
 
-**Keeping the backup current.** A backup has no battery and no radio, so it syncs whenever it's powered and connected to your primary:
+**Keeping the backup current.** A backup has no battery and no radio, so it needs power and a wire. Most people leave it at home, always on: plugged into a computer running the helper, or into the network directly through a USB-C Ethernet adapter, no computer needed. (A single Power-over-Ethernet cable into a safe makes a self-contained backup dock.) Your primary then syncs with it whenever the two can reach each other:
 
-- Plug the two together with a USB-C cable.
-- Leave the backup plugged into a home computer running the helper; it syncs whenever your primary is reachable on your local network.
-- Give it its own network connection through a USB-C Ethernet adapter, no computer needed. A single Power-over-Ethernet cable into a safe makes a self-contained backup dock.
+- **At home,** over your home network, or by plugging the two together with a USB-C cable.
+- **From anywhere,** if you choose to make your backup reachable over the internet. Whenever your primary is connected, through your own computer or its own network connection, it keeps the backup at home current.
 
-The backup syncs while still locked (it only ever moves encrypted data), so it never needs a PIN entered in the safe. An offline backup catches up the moment it's next connected. More units (a third at a relative's house, a fourth at the office) work the same way.
+The backup syncs while still locked (it only ever moves encrypted data, and only with your own paired units), so it never needs a PIN entered. A unit that's been offline catches up the moment it's next connected. More units (a second backup at a relative's house, another at the office) work the same way.
 
 **Encrypted export.** You can also save a snapshot of the vault's encrypted contents anywhere: a USB drive, cloud storage. It's opened with key material from a paired KeyMaster or your recovery key, never a typed password alone, so it isn't something an attacker can sit and guess against.
 
@@ -80,7 +79,7 @@ The backup syncs while still locked (it only ever moves encrypted data), so it n
 
 Each profile has its own key pair, like a padlock and its key. To share with someone, you seal an entry with their padlock, and only they can open it.
 
-First, pair with that person once: plug your KeyMasters together (or connect over your local network), check that the codes on both displays match, and confirm on both keypads. Their public "padlock" is stored privately in your vault as a contact; nothing about who you share with is published anywhere.
+First, pair with that person once: plug your KeyMasters together (or pair over the network), check that the codes on both displays match, and confirm on both keypads. Their public "padlock" is stored privately in your vault as a contact; nothing about who you share with is published anywhere.
 
 Then pick an entry or a group, add the contact as a recipient, and confirm. The sealed entry reaches them the next time it can; because it's unreadable in transit it can travel through any relay, and you don't need to be online at the same time. Sync is between your own units; sharing is how entries reach other people. A family or a small team shares entries to each person this way, and everyone's private entries stay private.
 
@@ -106,7 +105,7 @@ When the cable company asks her to confirm account details on a service call, sh
 
 **Jamal** is starting grad school and takes contract development work on the side. His accounts include the university portal, financial aid, the library, GitHub, an SSH key for the lab server, and separate credentials for each of two clients.
 
-He buys a KeyMaster pair, a one-time purchase rather than a subscription. The backup lives at his parents' house and catches up whenever he's home and the two units are on the same network.
+He buys a KeyMaster pair, a one-time purchase rather than a subscription. The backup stays plugged into the desktop in his apartment, and he's made it reachable over the internet, so his primary keeps it current from his laptop wherever he is: campus, a café, a client's office. Later he adds a third unit at his parents' house, a second backup that syncs the same way, so a fire or a break-in at the apartment can't take his only copy.
 
 On the lab's shared server, he unlocks under the desk and signs in over SSH through the smart-card interface; the key never leaves the device. For GitHub he uses a passkey that lives in his vault, so it's backed up on his second unit instead of trapped on one phone. The next student at that machine finds nothing of his session.
 
@@ -124,9 +123,9 @@ At a co-working space in Bangkok, she plugs KeyMaster into a shared computer. It
 
 Before each trip, she moves what she'll actually need into her travel profile. At the airport checkpoint she unlocks with her travel PIN: a working password manager with airline, hotel, and email. Nothing on the device records that other profiles exist, and her banking and crypto credentials don't, as far as anyone can tell.
 
-At her rental, she uses her own laptop. Unlocked with her travel PIN, the laptop gets only the minimal set, because the travel profile never authorized it. Unlocked with her primary PIN, the laptop gets her full vault through the helper. When she's back home, the primary catches her backup up.
+At her rental, she uses her own laptop. Unlocked with her travel PIN, the laptop gets only the minimal set, because the travel profile never authorized it. Unlocked with her primary PIN, the laptop gets her full vault through the helper, and the device syncs with her backup at home over the internet. If KeyMaster is lost or confiscated on the road, she's lost the hardware, not her data.
 
-**What it gives her:** safe logins on computers she can't trust, and a border inspection that reveals only what she chose to carry.
+**What it gives her:** safe logins on computers she can't trust, a border inspection that reveals only what she chose to carry, and a backup at home that's current wherever she is.
 
 ### 4. The Corporate Employee
 

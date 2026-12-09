@@ -41,6 +41,7 @@ Diagrams: [key derivation and sharing](../diagrams/crypto-flow.png), [threat mod
 | Coerced unlock | Duress and travel profiles; hidden profiles cannot be proven to exist |
 | Malicious host | Crypto and root keys stay on the device; an untrusted host sees only smart-card, keyboard, and passkey functions |
 | Malicious USB (BadUSB and similar) | Minimal USB surface; signed firmware |
+| Network attacker against an internet-reachable backup | Only the sync port is exposed, it answers only the owner's paired units, and it carries only ciphertext |
 | Firmware tampering | Secure boot, signed updates, anti-rollback |
 | Debug access | Debug ports disabled and locked in production |
 | Side channels (timing, power, EM) | Constant-time crypto, randomized operation order |
@@ -223,7 +224,7 @@ KeyMaster keeps time with a supercapacitor-backed clock and refreshes it from wh
 
 ## Device Identity and Sync Authentication
 
-Each unit has a device identity key (inside the secure element on Pro; derived from the DRS on base). An owner's units authenticate each other with mutual TLS using certificates they issue to one another during pairing, so a locked backup can sync ciphertext without anyone entering a PIN. Hosts identify themselves through the helper app; that identification is advisory and can only ever *relax* exposure for a profile that has explicitly authorized that host.
+Each unit has a device identity key (inside the secure element on Pro; derived from the DRS on base). An owner's units authenticate each other with mutual TLS using certificates they issue to one another during pairing, so a locked backup can sync ciphertext without anyone entering a PIN, and a backup reachable from the internet refuses everything else. Hosts identify themselves through the helper app; that identification is advisory and can only ever *relax* exposure for a profile that has explicitly authorized that host.
 
 ---
 
@@ -233,7 +234,7 @@ Hardware custody cuts both ways: a forgotten PIN or a wiped unit with no backup 
 
 ### Tier 1: Paired Units (default)
 
-KeyMaster is sold in pairs. The two sync whenever they can reach each other, and a backup syncs while **locked** (it moves only ciphertext), so it can sit powered in a safe or a drawer. It is as current as its last connection.
+KeyMaster is sold in pairs. The two sync whenever they can reach each other, on a local network or, if the owner opts in, over the internet. A backup syncs while **locked** (it moves only ciphertext), so it can sit powered at home, in a safe or a drawer. It is as current as its last connection.
 
 - **Handles:** a primary that is lost, stolen, damaged, or wiped. The backup becomes the primary; a replacement is paired as the new backup.
 - **Does not handle:** a PIN forgotten on every unit, or every unit lost at once.
